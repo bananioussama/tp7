@@ -2,6 +2,8 @@
 
 **Groupe :** …  ·  **Membres :** …  ·  **Date :** 30/11/2026
 
+**Dépôt de test :** https://github.com/bananioussama/tp7
+
 > Les parties marquées **[à compléter]** demandent GitHub (runs, liens, tag) ou le second PC du groupe.
 > Le reste a été exécuté et les sorties collées ci-dessous sont réelles.
 
@@ -191,6 +193,8 @@ Pour revenir en arrière, on remet l'ancien tag dans `MAINTAI_IMAGE` puis on lan
 
 ## 8. Le rendu Git **[à compléter]**
 
+- Dépôt de test : https://github.com/bananioussama/tp7 (le projet est à la racine du dépôt, donc `working-directory: .` dans `ci.yml`)
+- Run de la CI sur `main` : https://github.com/bananioussama/tp7/actions/runs/46402907347 (vert, environ 2 min 30 s). Le job `test` (ruff, entraînement, pytest, artefact) et le job `image` (`docker build`) sont réussis. La publication de l'image est « skipped » : pas de tag `v*`.
 - Lien de la pull request : …
 - La CI est verte sur la pull request : oui / non
 - Le tag `tp7` existe sur GitHub : oui / non
