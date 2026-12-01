@@ -1,6 +1,6 @@
 # Compte rendu · TP7 : intégration continue, surveillance et déploiement
 
-**Groupe :** …  ·  **Membres :** …  ·  **Date :** 30/11/2026
+**Groupe :** G2  ·  **Membres :** Oussama Banani  ·  **Date :** 30/11/2026
 
 **Dépôt de test :** https://github.com/bananioussama/tp7
 
@@ -13,7 +13,9 @@
 
 Où se trouve votre fichier `ci.yml` dans le dépôt (chemin complet depuis la racine) ?
 
-`.github/workflows/ci.yml`, à la **racine du dépôt** et non dans `TP/TP7/.github/workflows/`. Le projet reste dans `TP/TP7` : c'est pour cela que le workflow fixe `defaults.run.working-directory: TP/TP7`.
+`.github/workflows/ci.yml`, à la **racine du dépôt** et non dans `TP/TP7/.github/workflows/`. Dans le dépôt du groupe, le projet reste dans `TP/TP7` : c'est pour cela que le workflow y fixe `defaults.run.working-directory: TP/TP7`.
+
+Dans le dépôt de test https://github.com/bananioussama/tp7, le contenu de `TP7` est directement à la racine. Le workflow utilise donc `working-directory: .`, et les chemins `TP/TP7/...` deviennent `requirements.txt`, `models/` et `data/sensors.csv`. `tests/test_ci.py` accepte les deux cas.
 
 Dernière ligne de `python -m pytest` après la mise en place :
 
@@ -35,7 +37,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: TP/TP7/requirements.txt
+          cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt && pip install -e .
       - run: ruff check maintai tests ui
       - run: python -m maintai.dataset && python -m maintai.train
@@ -44,8 +46,8 @@ jobs:
         with:
           name: maintai-modele
           path: |
-            TP/TP7/models/
-            TP/TP7/data/sensors.csv
+            models/
+            data/sensors.csv
 
   image:
     needs: test
@@ -66,12 +68,13 @@ jobs:
           echo "Image publiée : $IMAGE"
 ```
 
-Le premier run de la pull request **[à compléter depuis l'onglet Actions]** :
+Le premier run dans le dépôt de test :
 
 | Question | Réponse |
 |---|---|
-| lien du run (onglet Actions) | … |
-| durée | … |
+| lien du run (onglet Actions) | https://github.com/bananioussama/tp7/actions/runs/46402907347 (run #1, déclenché par le push sur `main`, commit `ddff2e1`) |
+| durée | 2 min 29 s au total : `test` 1 min 25 s, puis `image` 56 s |
+| résultat dans le dépôt de test | **vert**. Le code poussé contenait déjà le sprint 2, donc aucun test n'échoue. Les lignes ci-dessous décrivent le run rouge attendu avant le sprint 2. |
 | étape en échec | `python -m pytest` (avant le sprint 2, `mean_shift` renvoie 0 et le middleware n'écrit rien) |
 | étapes et job « skipped » | le job `image` en entier (`needs: test` ; si `test` est rouge, `image` ne démarre pas), ainsi que l'upload de l'artefact après l'échec de pytest |
 | tests en échec (journal de l'étape rouge) | `test_monitoring.py` : journal des requêtes, compteurs `/stats`, journal des prédictions, dérive (`test_hotter_machines_drift_on_temperature_only`, `test_drift_command_exit_code`) |
@@ -109,7 +112,7 @@ Les tableaux de dérive ci-dessous sont issus de `docker compose exec api python
 
 Le nombre d'alertes passe de 10 à 19 pour 50 relevés : le modèle réagit aux machines plus chaudes, mais seul le journal des prédictions montre que les **entrées** ont changé.
 
-Le run de la pull request après le sprint 2 : lien, durée, résultat. **[à compléter]** Résultat attendu : vert. En local, `ruff check` donne « All checks passed! » et `pytest` donne 50 passed.
+Le run après le sprint 2 : https://github.com/bananioussama/tp7/actions/runs/46412200160 (run #2, push sur `main`), 2 min 28 s, **vert**. Les jobs `test` et `image` sont réussis, et « Publier l'image » est *skipped* parce qu'il n'y a pas de tag. En local aussi, `ruff check` donne « All checks passed! » et `pytest` donne 50 passed.
 
 ## 4. Sprint 3 : publier et déployer
 
